@@ -1,7 +1,9 @@
+import { connection } from "next/server";
 import { auth, signIn, signOut } from "@/auth";
 import { Button } from "@/components/ui/button";
 
 export async function AuthButton() {
+  await connection();
   if (!process.env.DATABASE_URL) return null;
   const session = await auth();
   return session?.user ? (
