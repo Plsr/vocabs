@@ -4,9 +4,11 @@ import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import { getDb } from "@/db/client";
 import { accounts, users } from "@/db/schema";
 
-// Lazy config: the DB is only touched at request time, so builds need no database.
+// Lazy config: touch the DB only at request time, and only when it is configured.
 export const { handlers, auth, signIn, signOut } = NextAuth(() => ({
-  adapter: DrizzleAdapter(getDb(), { usersTable: users, accountsTable: accounts }),
+  ...(process.env.DATABASE_URL
+    ? { adapter: DrizzleAdapter(getDb(), { usersTable: users, accountsTable: accounts }) }
+    : {}),
   providers: [GitHub],
   session: { strategy: "jwt" },
   callbacks: {

@@ -2,6 +2,7 @@ import { auth, signIn, signOut } from "@/auth";
 import { Button } from "@/components/ui/button";
 
 export async function AuthButton() {
+  if (!process.env.DATABASE_URL) return null;
   const session = await auth();
   return session?.user ? (
     <form
